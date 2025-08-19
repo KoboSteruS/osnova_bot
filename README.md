@@ -11,6 +11,76 @@
 - ✅ Логирование всех операций
 - ✅ Модульная архитектура
 
+## Быстрый старт
+
+### Вариант 1: Быстрое тестирование (SQLite)
+
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone <repository-url>
+   cd OsnovaPutiBot
+   ```
+
+2. **Установите зависимости:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Запустите тест структуры проекта:**
+   ```bash
+   python test_project.py
+   ```
+
+4. **Запустите бота для тестирования:**
+   ```bash
+   # Windows
+   run_bot_test.bat
+   
+   # Linux/Mac
+   python main.py
+   ```
+
+### Вариант 2: Полная настройка (PostgreSQL)
+
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone <repository-url>
+   cd OsnovaPutiBot
+   ```
+
+2. **Создайте виртуальное окружение:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # Linux/Mac
+   # или
+   venv\Scripts\activate     # Windows
+   ```
+
+3. **Установите зависимости:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Настройте переменные окружения:**
+   ```bash
+   cp env.example .env
+   # Отредактируйте .env файл с вашими настройками
+   ```
+
+5. **Настройте базу данных PostgreSQL:**
+   ```bash
+   # Создайте базу данных
+   createdb osnovaputibot
+   
+   # Инициализируйте миграции
+   alembic upgrade head
+   ```
+
+6. **Запустите бота:**
+   ```bash
+   python main.py
+   ```
+
 ## Установка и настройка
 
 ### 1. Клонирование репозитория

@@ -7,7 +7,7 @@
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum
-from sqlalchemy import BigInteger, DateTime, Numeric, String, Text
+from sqlalchemy import BigInteger, DateTime, Numeric, String, Text, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import BaseModel
@@ -31,6 +31,7 @@ class Payment(BaseModel):
     # ID пользователя (связь с таблицей users)
     user_id: Mapped[str] = mapped_column(
         String(36),
+        ForeignKey("users.id"),
         nullable=False,
         index=True,
         doc="ID пользователя"

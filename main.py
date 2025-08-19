@@ -6,7 +6,11 @@
 
 import asyncio
 import sys
+from dotenv import load_dotenv
 from loguru import logger
+
+# Загружаем переменные окружения из .env файла
+load_dotenv()
 
 from app.bot import TelegramBot
 from app.core.config import settings
