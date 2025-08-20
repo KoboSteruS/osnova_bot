@@ -10,6 +10,7 @@ from telegram.ext import Application
 from .start import start_handler
 from .payment import payment_handler, payment_callback_handler
 from .admin import admin_handler
+from .club_handler import callback_query_handler, text_message_handler
 
 
 def register_handlers(application: Application) -> None:
@@ -33,5 +34,7 @@ __all__ = [
     "payment_handler",
     "payment_callback_handler", 
     "admin_handler",
+    "callback_query_handler",
+    "text_message_handler",
     "register_handlers"
 ]

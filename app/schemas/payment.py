@@ -44,11 +44,11 @@ class PaymentUpdate(BaseModel):
     """Схема для обновления платежа."""
     
     status: Optional[PaymentStatus] = Field(None, description="Статус платежа")
-    freekassa_payment_id: Optional[str] = Field(None, description="ID платежа в FreeKassa")
-    freekassa_order_id: Optional[str] = Field(None, description="ID заказа в FreeKassa")
+    # freekassa_payment_id: Optional[str] = Field(None, description="ID платежа в FreeKassa")
+    # freekassa_order_id: Optional[str] = Field(None, description="ID заказа в FreeKassa")
     payment_url: Optional[str] = Field(None, description="URL для оплаты")
     paid_at: Optional[datetime] = Field(None, description="Дата оплаты")
-    freekassa_data: Optional[str] = Field(None, description="Дополнительные данные от FreeKassa")
+    # freekassa_data: Optional[str] = Field(None, description="Дополнительные данные от FreeKassa")
 
 
 class PaymentResponse(PaymentBase):
@@ -57,11 +57,11 @@ class PaymentResponse(PaymentBase):
     id: str = Field(..., description="Уникальный идентификатор платежа")
     user_id: str = Field(..., description="ID пользователя")
     status: PaymentStatus = Field(..., description="Статус платежа")
-    freekassa_payment_id: Optional[str] = Field(None, description="ID платежа в FreeKassa")
-    freekassa_order_id: Optional[str] = Field(None, description="ID заказа в FreeKassa")
+    # freekassa_payment_id: Optional[str] = Field(None, description="ID платежа в FreeKassa")
+    # freekassa_order_id: Optional[str] = Field(None, description="ID заказа в FreeKassa")
     payment_url: Optional[str] = Field(None, description="URL для оплаты")
     paid_at: Optional[datetime] = Field(None, description="Дата оплаты")
-    freekassa_data: Optional[str] = Field(None, description="Дополнительные данные от FreeKassa")
+    # freekassa_data: Optional[str] = Field(None, description="Дополнительные данные от FreeKassa")
     created_at: datetime = Field(..., description="Дата создания записи")
     updated_at: datetime = Field(..., description="Дата последнего обновления")
     
@@ -78,16 +78,17 @@ class PaymentList(BaseModel):
     per_page: int = Field(..., description="Количество записей на странице")
 
 
-class FreeKassaWebhook(BaseModel):
-    """Схема для webhook от FreeKassa."""
-    
-    shop_id: str = Field(..., description="ID магазина")
-    amount: str = Field(..., description="Сумма платежа")
-    currency: str = Field(..., description="Валюта платежа")
-    order_id: str = Field(..., description="ID заказа")
-    payment_id: str = Field(..., description="ID платежа")
-    signature: str = Field(..., description="Подпись для проверки")
-    status: str = Field(..., description="Статус платежа")
-    
-    class Config:
-        extra = "allow"  # Разрешаем дополнительные поля
+# Payment system webhooks (disabled for now)
+# class FreeKassaWebhook(BaseModel):
+#     """Схема для webhook от FreeKassa."""
+#     
+#     shop_id: str = Field(..., description="ID магазина")
+#     amount: str = Field(..., description="Сумма платежа")
+#     currency: str = Field(..., description="Валюта платежа")
+#     order_id: str = Field(..., description="ID заказа")
+#     payment_id: str = Field(..., description="ID платежа")
+#     signature: str = Field(..., description="Подпись для проверки")
+#     status: str = Field(..., description="Статус платежа")
+#     
+#     class Config:
+#         extra = "allow"  # Разрешаем дополнительные поля

@@ -41,10 +41,11 @@ async def start_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             if existing_user:
                 logger.info(f"Пользователь {user.id} уже существует")
                 
-                # Отправляем приветственное сообщение
+                # Отправляем приветственное сообщение с reply keyboard
                 await telegram_service.send_welcome_message(
                     chat_id=chat_id,
-                    user_name=user.first_name or user.username or str(user.id)
+                    user_name=user.first_name or user.username or str(user.id),
+                    with_reply_keyboard=True
                 )
             else:
                 # Создаем нового пользователя
@@ -58,10 +59,11 @@ async def start_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
                 new_user = await user_service.create_user(user_data)
                 logger.info(f"Создан новый пользователь: {new_user.id}")
                 
-                # Отправляем приветственное сообщение
+                # Отправляем приветственное сообщение с reply keyboard
                 await telegram_service.send_welcome_message(
                     chat_id=chat_id,
-                    user_name=user.first_name or user.username or str(user.id)
+                    user_name=user.first_name or user.username or str(user.id),
+                    with_reply_keyboard=True
                 )
         
     except Exception as e:

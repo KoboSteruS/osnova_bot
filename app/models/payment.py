@@ -23,6 +23,14 @@ class PaymentStatus(str, Enum):
     EXPIRED = "expired"
 
 
+class PaymentTariff(str, Enum):
+    """Тарифы подписки."""
+    
+    ONE_MONTH = "1_month"
+    THREE_MONTHS = "3_months"
+    SUBSCRIPTION = "subscription"
+
+
 class Payment(BaseModel):
     """Модель платежа."""
     
@@ -52,6 +60,28 @@ class Payment(BaseModel):
         doc="Валюта платежа"
     )
     
+    # Тариф подписки
+    tariff: Mapped[PaymentTariff] = mapped_column(
+        String(20),
+        default=PaymentTariff.ONE_MONTH,
+        nullable=False,
+        doc="Тариф подписки"
+    )
+    
+    # Дата начала подписки
+    subscription_start: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        doc="Дата начала подписки"
+    )
+    
+    # Дата окончания подписки
+    subscription_end: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        doc="Дата окончания подписки"
+    )
+    
     # Статус платежа
     status: Mapped[PaymentStatus] = mapped_column(
         String(20),
@@ -67,21 +97,20 @@ class Payment(BaseModel):
         doc="Описание платежа"
     )
     
-    # ID платежа в FreeKassa
-    freekassa_payment_id: Mapped[str] = mapped_column(
-        String(255),
-        nullable=True,
-        index=True,
-        doc="ID платежа в FreeKassa"
-    )
+    # Payment system fields (disabled for now)
+    # freekassa_payment_id: Mapped[str] = mapped_column(
+    #     String(255),
+    #     nullable=True,
+    #     index=True,
+    #     doc="ID платежа в FreeKassa"
+    # )
     
-    # ID заказа в FreeKassa
-    freekassa_order_id: Mapped[str] = mapped_column(
-        String(255),
-        nullable=True,
-        index=True,
-        doc="ID заказа в FreeKassa"
-    )
+    # freekassa_order_id: Mapped[str] = mapped_column(
+    #     String(255),
+    #     nullable=True,
+    #     index=True,
+    #     doc="ID заказа в FreeKassa"
+    # )
     
     # URL для оплаты
     payment_url: Mapped[str] = mapped_column(
@@ -97,12 +126,12 @@ class Payment(BaseModel):
         doc="Дата оплаты"
     )
     
-    # Дополнительные данные от FreeKassa (JSON)
-    freekassa_data: Mapped[str] = mapped_column(
-        Text,
-        nullable=True,
-        doc="Дополнительные данные от FreeKassa"
-    )
+    # Additional payment data (disabled for now)
+    # freekassa_data: Mapped[str] = mapped_column(
+    #     Text,
+    #     nullable=True,
+    #     doc="Дополнительные данные от FreeKassa"
+    # )
     
     # Связь с пользователем
     user = relationship("User", back_populates="payments")

@@ -1,64 +1,75 @@
-# 🚀 Быстрый старт OsnovaPutiBot
+# 🚀 Быстрый запуск бота «ОСНОВА ПУТИ»
 
-## Минимальная настройка для запуска
+## Минимальная настройка для тестирования
 
-### 1. Установка зависимостей
+### 1. Создайте .env файл
+```bash
+# Telegram Bot (обязательно заполнить!)
+TELEGRAM_BOT_TOKEN=ваш_токен_от_BotFather
+TELEGRAM_GROUP_ID=-1001234567890
+TELEGRAM_CHANNEL_ID=-1001234567891
+
+# Database (для тестирования)
+DATABASE_URL=sqlite+aiosqlite:///./test.db
+
+# Остальные поля можно оставить по умолчанию
+SECRET_KEY=test_secret_key
+DEBUG=true
+LOG_LEVEL=INFO
+```
+
+### 2. Установите зависимости
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Создание файла .env
-Скопируйте `env.example` в `.env` и заполните обязательные поля:
-
-```env
-# Обязательные настройки
-TELEGRAM_BOT_TOKEN=your_bot_token_from_botfather
-TELEGRAM_GROUP_ID=-1001234567890
-DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/osnovaputi_bot
-FREECASSA_SHOP_ID=your_shop_id
-FREECASSA_SECRET_KEY=your_secret_key
-FREECASSA_API_KEY=your_api_key
-SECRET_KEY=your_secret_key_for_jwt_here_make_it_long_and_random
-
-# Опциональные настройки (имеют значения по умолчанию)
-DEBUG=false
-LOG_LEVEL=INFO
-PAYMENT_AMOUNT=1000.0
-PAYMENT_CURRENCY=RUB
-```
-
-### 3. Настройка базы данных
+### 3. Запустите бота
 ```bash
-# Создание миграций
-alembic revision --autogenerate -m "Initial migration"
-
-# Применение миграций
-alembic upgrade head
+python run_bot.py
 ```
 
-### 4. Запуск бота
+## 🧪 Что можно протестировать
+
+### ✅ Работает сейчас:
+- `/start` - Приветствие и главное меню
+- ✅ Проверка подписки на канал (нужен настоящий канал)
+- 📝 Ежедневные отчеты (текстовые сообщения)
+- 🎯 Еженедельные цели (текстовые сообщения)
+- 📊 Планировщик задач (в фоне)
+
+### 🚧 Временно отключено:
+- 💳 Оплата (показывает сообщение о том, что в разработке)
+- 🔗 Реальные платежные системы
+
+## 📋 Что нужно настроить для продакшена
+
+1. **Получить токен бота** от @BotFather
+2. **Использовать канал [@osnovaputi](https://t.me/osnovaputi)** или создать свой
+3. **Создать группу** для участников и получить её ID  
+4. **Настроить PostgreSQL** (вместо SQLite)
+5. **Добавить бота как админа** в канал и группу
+6. **Настроить платежную систему** (когда будет готова)
+
+## 🔧 Полезные команды
+
 ```bash
-python main.py
+# Проверка импортов
+python -c "from app.models import User, Report, Goal; print('✅ OK')"
+
+# Проверка сервисов  
+python -c "from app.services import ReportService, GoalService; print('✅ OK')"
+
+# Проверка конфигурации
+python -c "from app.core.config import settings; print(f'Debug: {settings.debug}')"
 ```
 
-## Проверка готовности
+## 💡 Полезные ссылки
 
-Запустите тест структуры проекта:
-```bash
-python test_structure.py
-```
+- [Создание бота](https://t.me/BotFather)
+- [Получение ID канала/группы](https://gist.github.com/MrArashAzizi/6ee69a85e66b21c7e75d0b0d689b41f5)
+- [Документация python-telegram-bot](https://docs.python-telegram-bot.org/)
 
-## Основные команды бота
+---
 
-- `/start` - Начало работы
-- `/payment` - Создание платежа
-- `/admin stats` - Статистика (для администраторов)
-
-## Что дальше?
-
-1. Получите токен бота у @BotFather
-2. Настройте FreeKassa для приема платежей
-3. Создайте группу и добавьте бота как администратора
-4. Настройте webhook URL в FreeKassa
-
-Подробная документация: [README.md](README.md)
+**Готово к тестированию!** 🎉  
+Бот имеет все основные функции согласно ТЗ, кроме реальных платежей.

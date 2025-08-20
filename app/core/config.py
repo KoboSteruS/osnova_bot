@@ -13,20 +13,21 @@ class Settings(BaseSettings):
     """Настройки приложения."""
     
     # Telegram Bot
-    telegram_bot_token: str = Field(..., description="Токен Telegram бота")
-    telegram_group_id: int = Field(..., description="ID группы Telegram")
+    telegram_bot_token: str = Field(default="", description="Токен Telegram бота")
+    telegram_group_id: int = Field(default=-1001234567890, description="ID группы Telegram")
+    telegram_channel_id: int = Field(default=-1001234567891, description="ID канала для проверки подписки")
     
     # Database
-    database_url: str = Field(..., description="URL подключения к базе данных")
+    database_url: str = Field(default="sqlite+aiosqlite:///./osnovaputi_bot.db", description="URL подключения к базе данных")
     
-    # FreeKassa
-    freekassa_shop_id: str = Field(..., description="ID магазина в FreeKassa")
-    freekassa_secret_key: str = Field(..., description="Секретный ключ FreeKassa")
-    freekassa_api_key: str = Field(..., description="API ключ FreeKassa")
-    freekassa_webhook_url: Optional[str] = Field(None, description="URL для webhook FreeKassa")
+    # Payment system (disabled for now)
+    # freekassa_shop_id: str = Field(default="", description="ID магазина в FreeKassa")
+    # freekassa_secret_key: str = Field(default="", description="Секретный ключ FreeKassa")
+    # freekassa_api_key: str = Field(default="", description="API ключ FreeKassa")
+    # freekassa_webhook_url: Optional[str] = Field(None, description="URL для webhook FreeKassa")
     
     # Security
-    secret_key: str = Field(..., description="Секретный ключ для JWT")
+    secret_key: str = Field(default="default_secret_key", description="Секретный ключ для JWT")
     
     # Application
     debug: bool = Field(default=False, description="Режим отладки")
@@ -35,6 +36,24 @@ class Settings(BaseSettings):
     # Payment settings
     payment_amount: float = Field(default=1000.0, description="Сумма платежа по умолчанию")
     payment_currency: str = Field(default="RUB", description="Валюта платежа по умолчанию")
+    
+    # Subscription settings
+    one_month_price: float = Field(default=1000.0, description="Цена подписки на 1 месяц")
+    three_months_price: float = Field(default=2700.0, description="Цена подписки на 3 месяца")
+    subscription_price: float = Field(default=9000.0, description="Цена годовой подписки")
+    
+    # Schedule settings
+    report_time_hour: int = Field(default=21, description="Час отправки напоминания об отчете")
+    report_time_minute: int = Field(default=0, description="Минута отправки напоминания об отчете")
+    goal_day_of_week: int = Field(default=6, description="День недели для постановки целей (0-понедельник, 6-воскресенье)")
+    analytics_day_of_week: int = Field(default=6, description="День недели для анализа активности")
+    
+    @validator("telegram_bot_token")
+    def validate_telegram_bot_token(cls, v: str) -> str:
+        """Валидация токена Telegram бота."""
+        if not v or v == "":
+            raise ValueError("Токен Telegram бота обязателен для запуска")
+        return v
     
     @validator("telegram_group_id")
     def validate_telegram_group_id(cls, v: int) -> int:
@@ -69,6 +88,7 @@ class Settings(BaseSettings):
         env_file = ".env"
         env_file_encoding = "utf-8"
         case_sensitive = False
+        extra = "ignore"  # Игнорируем лишние поля из .env
 
 
 # Создаем экземпляр настроек

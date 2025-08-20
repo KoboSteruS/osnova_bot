@@ -10,9 +10,11 @@ from .payment import (
     PaymentCreate, 
     PaymentUpdate, 
     PaymentResponse, 
-    PaymentList,
-    FreeKassaWebhook
+    PaymentList
+    # FreeKassaWebhook  # disabled for now
 )
+from .report import ReportCreate, ReportUpdate, ReportResponse
+from .goal import GoalCreate, GoalUpdate, GoalResponse
 
 __all__ = [
     "UserBase",
@@ -25,5 +27,11 @@ __all__ = [
     "PaymentUpdate", 
     "PaymentResponse",
     "PaymentList",
-    "FreeKassaWebhook"
+    # "FreeKassaWebhook",  # disabled for now
+    "ReportCreate",
+    "ReportUpdate",
+    "ReportResponse",
+    "GoalCreate",
+    "GoalUpdate",
+    "GoalResponse",
 ]

@@ -1,115 +1,168 @@
 """
 Основные клавиатуры бота.
 
-Содержит функции для создания inline клавиатур.
+Содержит функции для создания inline клавиатур с улучшенным UX.
 """
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 
-def get_main_keyboard() -> InlineKeyboardMarkup:
+def get_main_menu_keyboard() -> InlineKeyboardMarkup:
     """
-    Основная клавиатура бота.
+    Создание основного меню.
     
     Returns:
-        InlineKeyboardMarkup: Клавиатура с основными кнопками
+        InlineKeyboardMarkup: Основное меню
     """
     keyboard = [
-        [
-            InlineKeyboardButton("💳 Оплатить", callback_data="start_payment"),
-            InlineKeyboardButton("ℹ️ Информация", callback_data="info")
-        ],
-        [
-            InlineKeyboardButton("📞 Поддержка", callback_data="support"),
-            InlineKeyboardButton("📊 Статистика", callback_data="stats")
-        ]
+        [InlineKeyboardButton("✅ Проверить подписку", callback_data="check_subscription")],
+        [InlineKeyboardButton("💳 Выбрать тариф", callback_data="choose_tariff")],
+        [InlineKeyboardButton("📘 О клубе", callback_data="about_club")],
+        [InlineKeyboardButton("📊 Мой прогресс", callback_data="my_progress")],
+        [InlineKeyboardButton("🎯 Моя цель", callback_data="my_goal")]
     ]
+    
     return InlineKeyboardMarkup(keyboard)
 
 
-def get_payment_keyboard(payment_url: str) -> InlineKeyboardMarkup:
+def get_subscription_keyboard() -> InlineKeyboardMarkup:
     """
-    Клавиатура для оплаты.
+    Создание клавиатуры для проверки подписки.
     
-    Args:
-        payment_url: URL для оплаты
-        
     Returns:
-        InlineKeyboardMarkup: Клавиатура с кнопками оплаты
+        InlineKeyboardMarkup: Клавиатура проверки подписки
     """
     keyboard = [
-        [
-            InlineKeyboardButton("💳 Перейти к оплате", url=payment_url),
-            InlineKeyboardButton("🔄 Проверить статус", callback_data="check_payment")
-        ],
-        [
-            InlineKeyboardButton("❌ Отменить", callback_data="cancel_payment"),
-            InlineKeyboardButton("🏠 Главное меню", callback_data="main_menu")
-        ]
+        [InlineKeyboardButton("🔄 Проверить снова", callback_data="check_subscription")],
+        [InlineKeyboardButton("← Главное меню", callback_data="main_menu")]
     ]
+    
+    return InlineKeyboardMarkup(keyboard)
+
+
+def get_tariff_keyboard() -> InlineKeyboardMarkup:
+    """
+    Создание клавиатуры выбора тарифа.
+    
+    Returns:
+        InlineKeyboardMarkup: Клавиатура тарифов
+    """
+    keyboard = [
+        [InlineKeyboardButton("📅 1 месяц — 1000 руб.", callback_data="pay_1_month")],
+        [InlineKeyboardButton("📅 3 месяца — 2700 руб.", callback_data="pay_3_months")],
+        [InlineKeyboardButton("📅 Год — 9000 руб.", callback_data="pay_subscription")],
+        [InlineKeyboardButton("← Главное меню", callback_data="main_menu")]
+    ]
+    
+    return InlineKeyboardMarkup(keyboard)
+
+
+def get_report_keyboard() -> InlineKeyboardMarkup:
+    """
+    Создание клавиатуры для отчетов.
+    
+    Returns:
+        InlineKeyboardMarkup: Клавиатура отчетов
+    """
+    keyboard = [
+        [InlineKeyboardButton("📝 Отчёт отправлен", callback_data="report_sent")],
+        [InlineKeyboardButton("🧩 Не готов делиться", callback_data="report_skipped")]
+    ]
+    
+    return InlineKeyboardMarkup(keyboard)
+
+
+def get_progress_keyboard() -> InlineKeyboardMarkup:
+    """
+    Создание клавиатуры прогресса.
+    
+    Returns:
+        InlineKeyboardMarkup: Клавиатура прогресса
+    """
+    keyboard = [
+        [InlineKeyboardButton("📈 Отчеты за неделю", callback_data="reports_week")],
+        [InlineKeyboardButton("🎯 Мои цели", callback_data="my_goals")],
+        [InlineKeyboardButton("📊 Общая статистика", callback_data="my_stats")],
+        [InlineKeyboardButton("← Главное меню", callback_data="main_menu")]
+    ]
+    
+    return InlineKeyboardMarkup(keyboard)
+
+
+def get_club_info_keyboard() -> InlineKeyboardMarkup:
+    """
+    Создание клавиатуры информации о клубе.
+    
+    Returns:
+        InlineKeyboardMarkup: Клавиатура информации о клубе
+    """
+    keyboard = [
+        [InlineKeyboardButton("✅ Проверить подписку", callback_data="check_subscription")],
+        [InlineKeyboardButton("💳 Выбрать тариф", callback_data="choose_tariff")],
+        [InlineKeyboardButton("← Главное меню", callback_data="main_menu")]
+    ]
+    
     return InlineKeyboardMarkup(keyboard)
 
 
 def get_admin_keyboard() -> InlineKeyboardMarkup:
     """
-    Административная клавиатура.
+    Создание админской клавиатуры.
     
     Returns:
-        InlineKeyboardMarkup: Клавиатура с административными функциями
+        InlineKeyboardMarkup: Админская клавиатура
     """
     keyboard = [
-        [
-            InlineKeyboardButton("📊 Статистика", callback_data="admin_stats"),
-            InlineKeyboardButton("👥 Пользователи", callback_data="admin_users")
-        ],
-        [
-            InlineKeyboardButton("💳 Платежи", callback_data="admin_payments"),
-            InlineKeyboardButton("⚙️ Настройки", callback_data="admin_settings")
-        ],
-        [
-            InlineKeyboardButton("➕ Добавить пользователя", callback_data="admin_add_user"),
-            InlineKeyboardButton("➖ Удалить пользователя", callback_data="admin_remove_user")
-        ],
-        [
-            InlineKeyboardButton("🏠 Главное меню", callback_data="main_menu")
-        ]
+        [InlineKeyboardButton("👥 Пользователи", callback_data="admin_users")],
+        [InlineKeyboardButton("💰 Платежи", callback_data="admin_payments")],
+        [InlineKeyboardButton("📊 Статистика", callback_data="admin_stats")],
+        [InlineKeyboardButton("⚙️ Настройки", callback_data="admin_settings")],
+        [InlineKeyboardButton("← Главное меню", callback_data="main_menu")]
     ]
+    
     return InlineKeyboardMarkup(keyboard)
 
 
-def get_success_keyboard() -> InlineKeyboardMarkup:
+def get_confirmation_keyboard(confirm_data: str, cancel_data: str = "main_menu") -> InlineKeyboardMarkup:
     """
-    Клавиатура для успешной оплаты.
+    Создание клавиатуры подтверждения.
     
+    Args:
+        confirm_data: Callback data для подтверждения
+        cancel_data: Callback data для отмены
+        
     Returns:
-        InlineKeyboardMarkup: Клавиатура после успешной оплаты
+        InlineKeyboardMarkup: Клавиатура подтверждения
     """
     keyboard = [
         [
-            InlineKeyboardButton("🎉 Перейти в группу", callback_data="join_group"),
-            InlineKeyboardButton("📞 Поддержка", callback_data="support")
-        ],
-        [
-            InlineKeyboardButton("🏠 Главное меню", callback_data="main_menu")
+            InlineKeyboardButton("✅ Подтвердить", callback_data=confirm_data),
+            InlineKeyboardButton("❌ Отменить", callback_data=cancel_data)
         ]
     ]
+    
     return InlineKeyboardMarkup(keyboard)
 
 
-def get_error_keyboard() -> InlineKeyboardMarkup:
+def get_back_keyboard(back_data: str = "main_menu") -> InlineKeyboardMarkup:
     """
-    Клавиатура для ошибок.
+    Создание клавиатуры с кнопкой "Назад".
     
+    Args:
+        back_data: Callback data для кнопки "Назад"
+        
     Returns:
-        InlineKeyboardMarkup: Клавиатура при ошибках
+        InlineKeyboardMarkup: Клавиатура с кнопкой "Назад"
     """
     keyboard = [
-        [
-            InlineKeyboardButton("🔄 Попробовать снова", callback_data="start_payment"),
-            InlineKeyboardButton("📞 Поддержка", callback_data="support")
-        ],
-        [
-            InlineKeyboardButton("🏠 Главное меню", callback_data="main_menu")
-        ]
+        [InlineKeyboardButton("← Главное меню", callback_data=back_data)]
     ]
+    
     return InlineKeyboardMarkup(keyboard)
+
+
+# Для обратной совместимости
+get_main_keyboard = get_main_menu_keyboard
+get_payment_keyboard = get_tariff_keyboard
+get_success_keyboard = get_back_keyboard
+get_error_keyboard = get_back_keyboard

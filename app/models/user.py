@@ -87,8 +87,32 @@ class User(BaseModel):
         doc="Дополнительная информация о пользователе"
     )
     
-    # Связь с платежами
+    # Дата окончания подписки
+    subscription_until: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        doc="Дата окончания подписки"
+    )
+    
+    # Подписан ли на канал
+    is_subscribed_to_channel: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False,
+        doc="Подписан ли пользователь на основной канал"
+    )
+    
+    # Дата последней проверки подписки
+    last_subscription_check: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        doc="Дата последней проверки подписки на канал"
+    )
+    
+    # Связи с другими таблицами
     payments = relationship("Payment", back_populates="user", cascade="all, delete-orphan")
+    reports = relationship("Report", back_populates="user", cascade="all, delete-orphan")
+    goals = relationship("Goal", back_populates="user", cascade="all, delete-orphan")
     
     def __repr__(self) -> str:
         """Строковое представление пользователя."""
@@ -110,3 +134,18 @@ class User(BaseModel):
         if self.username:
             return f"@{self.username}"
         return self.full_name
+    
+    @property
+    def is_subscription_active(self) -> bool:
+        """Проверка, активна ли подписка пользователя."""
+        if not self.subscription_until:
+            return False
+        return self.subscription_until > datetime.now()
+    
+    @property
+    def subscription_days_left(self) -> int:
+        """Количество дней до окончания подписки."""
+        if not self.subscription_until:
+            return 0
+        delta = self.subscription_until - datetime.now()
+        return max(0, delta.days)

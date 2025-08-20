@@ -16,7 +16,7 @@ import httpx
 
 from app.models.payment import Payment, PaymentStatus
 from app.models.user import User
-from app.schemas.payment import PaymentCreate, PaymentUpdate, FreeKassaWebhook
+from app.schemas.payment import PaymentCreate, PaymentUpdate
 from app.core.config import settings
 from app.core.exceptions import PaymentException, FreeKassaException
 
@@ -52,11 +52,12 @@ class PaymentService:
             await self.session.commit()
             await self.session.refresh(payment)
             
-            # Создаем платеж в FreeKassa
-            freekassa_data = await self._create_freekassa_payment(payment)
+            # Payment system integration disabled for now
+            # freekassa_data = await self._create_freekassa_payment(payment)
+            # await self._update_payment_with_freekassa_data(payment.id, freekassa_data)
             
-            # Обновляем платеж с данными от FreeKassa
-            await self._update_payment_with_freekassa_data(payment.id, freekassa_data)
+            # For now, just set a placeholder URL
+            payment.payment_url = "https://example.com/payment-disabled"
             
             logger.info(f"Создан платеж: {payment.id} для пользователя {user.telegram_id}")
             return payment
@@ -85,7 +86,8 @@ class PaymentService:
             logger.error(f"Ошибка получения платежа по ID {payment_id}: {e}")
             return None
     
-    async def get_payment_by_freekassa_id(self, freekassa_payment_id: str) -> Optional[Payment]:
+    # Disabled FreeKassa methods
+    # async def get_payment_by_freekassa_id(self, freekassa_payment_id: str) -> Optional[Payment]:
         """
         Получение платежа по ID в FreeKassa.
         
@@ -137,7 +139,7 @@ class PaymentService:
             logger.error(f"Ошибка обновления статуса платежа {payment_id}: {e}")
             return False
     
-    async def process_freekassa_webhook(self, webhook_data: FreeKassaWebhook) -> bool:
+    # async def process_freekassa_webhook(self, webhook_data: FreeKassaWebhook) -> bool:
         """
         Обработка webhook от FreeKassa.
         
@@ -179,7 +181,7 @@ class PaymentService:
             logger.error(f"Ошибка обработки webhook FreeKassa: {e}")
             return False
     
-    async def _create_freekassa_payment(self, payment: Payment) -> Dict[str, Any]:
+    # async def _create_freekassa_payment(self, payment: Payment) -> Dict[str, Any]:
         """
         Создание платежа в FreeKassa.
         
@@ -237,7 +239,7 @@ class PaymentService:
             logger.error(f"Ошибка создания платежа в FreeKassa: {e}")
             raise FreeKassaException(f"Не удалось создать платеж в FreeKassa: {e}")
     
-    async def _update_payment_with_freekassa_data(self, payment_id: str, freekassa_data: Dict[str, Any]) -> None:
+    # async def _update_payment_with_freekassa_data(self, payment_id: str, freekassa_data: Dict[str, Any]) -> None:
         """
         Обновление платежа данными от FreeKassa.
         
@@ -262,7 +264,7 @@ class PaymentService:
             await self.session.rollback()
             logger.error(f"Ошибка обновления платежа данными FreeKassa: {e}")
     
-    def _verify_freekassa_signature(self, webhook_data: FreeKassaWebhook) -> bool:
+    # def _verify_freekassa_signature(self, webhook_data: FreeKassaWebhook) -> bool:
         """
         Проверка подписи webhook от FreeKassa.
         

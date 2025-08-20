@@ -1,238 +1,170 @@
-# OsnovaPutiBot - Telegram бот для приема платежей
+# Telegram-бот клуба «ОСНОВА ПУТИ»
 
-Профессиональный Telegram бот для приема платежей через FreeKassa и управления участниками группы.
+Бот для автоматического управления участниками платного клуба: проверка подписки, сбор оплаты, отслеживание отчётности и активности, удержание ритма и ритуалов.
 
-## Возможности
+## 🔧 Функции бота
 
-- ✅ Прием платежей через FreeKassa
-- ✅ Автоматическое добавление участников в группу после оплаты
-- ✅ Управление базой данных участников
-- ✅ Безопасная обработка платежей
-- ✅ Логирование всех операций
-- ✅ Модульная архитектура
+### 📲 Onboarding
+- Приветствие и объяснение правил клуба
+- Проверка подписки на канал [@osnovaputi](https://t.me/osnovaputi)
+- Выбор тарифа и оплата доступа
+- Информация о клубе
 
-## Быстрый старт
+### ✅ Проверка подписки
+- Автоматическая проверка подписки на Telegram канал
+- Инструкции для подписки
+- Повторная проверка до подписки
 
-### Вариант 1: Быстрое тестирование (SQLite)
+### 💳 Сбор оплаты (временно отключен)
+- Подготовлена архитектура для платежных систем
+- Тарифы: 1 месяц / 3 месяца / годовая подписка  
+- Интеграция с платежными системами будет добавлена позже
+- Пока доступ предоставляется администратором вручную
 
-1. **Клонируйте репозиторий:**
-   ```bash
-   git clone <repository-url>
-   cd OsnovaPutiBot
-   ```
+### 📈 Ежедневная отчётность
+- Автоматические напоминания в 21:00
+- Сбор отчетов о прожитом дне
+- Возможность пропустить отчет
+- Сохранение всех отчетов в БД
 
-2. **Установите зависимости:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 📊 Еженедельный анализ активности
+- Статистика отчетов каждого участника
+- Публикация топа активных участников
+- Отчеты для администратора
+- Мотивация неактивных участников
 
-3. **Запустите тест структуры проекта:**
-   ```bash
-   python test_project.py
-   ```
+### 🎯 Еженедельные цели
+- Напоминания о постановке целей (воскресенье)
+- Фиксация целей на неделю
+- Отслеживание выполнения
 
-4. **Запустите бота для тестирования:**
-   ```bash
-   # Windows
-   run_bot_test.bat
-   
-   # Linux/Mac
-   python main.py
-   ```
+## 🛠 Установка и настройка
 
-### Вариант 2: Полная настройка (PostgreSQL)
+### Требования
+- Python 3.9+
+- PostgreSQL или SQLite
+- Telegram Bot Token
 
-1. **Клонируйте репозиторий:**
-   ```bash
-   git clone <repository-url>
-   cd OsnovaPutiBot
-   ```
-
-2. **Создайте виртуальное окружение:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Linux/Mac
-   # или
-   venv\Scripts\activate     # Windows
-   ```
-
-3. **Установите зависимости:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Настройте переменные окружения:**
-   ```bash
-   cp env.example .env
-   # Отредактируйте .env файл с вашими настройками
-   ```
-
-5. **Настройте базу данных PostgreSQL:**
-   ```bash
-   # Создайте базу данных
-   createdb osnovaputibot
-   
-   # Инициализируйте миграции
-   alembic upgrade head
-   ```
-
-6. **Запустите бота:**
-   ```bash
-   python main.py
-   ```
-
-## Установка и настройка
-
-### 1. Клонирование репозитория
-```bash
-git clone <repository-url>
-cd OsnovaPutiBot
-```
-
-### 2. Создание виртуального окружения
-```bash
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux/Mac
-source venv/bin/activate
-```
-
-### 3. Установка зависимостей
+### Установка зависимостей
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Настройка переменных окружения
-Создайте файл `.env` в корне проекта:
-```env
-# Telegram Bot
-TELEGRAM_BOT_TOKEN=your_bot_token_here
-TELEGRAM_GROUP_ID=your_group_id_here
+### Настройка переменных окружения
+Скопируйте `env.example` в `.env` и заполните необходимые поля:
 
-# Database
-DATABASE_URL=postgresql://user:password@localhost:5432/osnovaputi_bot
-
-# FreeKassa
-FREECASSA_SHOP_ID=your_shop_id
-FREECASSA_SECRET_KEY=your_secret_key
-FREECASSA_API_KEY=your_api_key
-
-# Security
-SECRET_KEY=your_secret_key_for_jwt
+```bash
+cp env.example .env
 ```
 
-### 5. Настройка базы данных
-```bash
-# Создание миграций
-alembic revision --autogenerate -m "Initial migration"
+Обязательные переменные:
+- `TELEGRAM_BOT_TOKEN` - токен бота
+- `TELEGRAM_GROUP_ID` - ID группы для участников  
+- `TELEGRAM_CHANNEL_ID` - ID канала для проверки подписки
+- `DATABASE_URL` - URL подключения к базе данных
 
-# Применение миграций
+Примечание: Переменные для платежных систем (FreeKassa) временно отключены.
+
+### Инициализация базы данных
+```bash
 alembic upgrade head
 ```
 
-### 6. Запуск бота
+### Запуск бота
 ```bash
-python main.py
+python run_bot.py
 ```
 
-## Структура проекта
+## 📋 Структура проекта
 
 ```
 OsnovaPutiBot/
 ├── app/
-│   ├── __init__.py
-│   ├── bot/
-│   │   ├── __init__.py
-│   │   ├── handlers/
-│   │   │   ├── __init__.py
-│   │   │   ├── start.py
-│   │   │   ├── payment.py
-│   │   │   └── admin.py
-│   │   ├── keyboards/
-│   │   │   ├── __init__.py
-│   │   │   └── main.py
-│   │   └── bot.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   └── exceptions.py
-│   ├── models/
-│   │   ├── __init__.py
-│   │   ├── base.py
+│   ├── bot/                    # Telegram бот
+│   │   ├── handlers/          # Обработчики команд
+│   │   │   ├── start.py       # Команда /start
+│   │   │   ├── club_handler.py # Обработчики клуба
+│   │   │   ├── payment.py     # Обработчики платежей
+│   │   │   └── admin.py       # Админские команды
+│   │   └── bot.py             # Основной класс бота
+│   ├── core/                  # Основные компоненты
+│   │   ├── config.py          # Конфигурация
+│   │   ├── database.py        # Подключение к БД
+│   │   └── exceptions.py      # Исключения
+│   ├── models/                # Модели базы данных
+│   │   ├── user.py           # Пользователи
+│   │   ├── payment.py        # Платежи
+│   │   ├── report.py         # Отчеты
+│   │   └── goal.py           # Цели
+│   ├── schemas/               # Pydantic схемы
 │   │   ├── user.py
-│   │   └── payment.py
-│   ├── services/
-│   │   ├── __init__.py
-│   │   ├── payment_service.py
-│   │   ├── user_service.py
-│   │   └── telegram_service.py
-│   └── schemas/
-│       ├── __init__.py
-│       ├── user.py
-│       └── payment.py
-├── alembic/
-├── tests/
-├── .env.example
-├── requirements.txt
-├── main.py
-└── README.md
+│   │   ├── payment.py
+│   │   ├── report.py
+│   │   └── goal.py
+│   └── services/              # Бизнес-логика
+│       ├── user_service.py
+│       ├── payment_service.py
+│       ├── telegram_service.py
+│       ├── report_service.py
+│       ├── goal_service.py
+│       ├── subscription_service.py
+│       └── scheduler_service.py
+├── alembic/                   # Миграции БД
+├── main.py                    # Точка входа
+├── run_bot.py                 # Скрипт запуска
+└── requirements.txt           # Зависимости
 ```
 
-## API Endpoints
+## 📅 Расписание автоматических задач
 
-### Платежи
-- `POST /api/payments/create` - Создание платежа
-- `POST /api/payments/webhook` - Webhook от FreeKassa
-- `GET /api/payments/{payment_id}` - Получение информации о платеже
+- **Ежедневно в 21:00** - Напоминания об отчетах
+- **Каждое воскресенье в 10:00** - Напоминания о целях
+- **Каждое воскресенье в 22:00** - Анализ активности
+- **Ежедневно в 6:00** - Отметка пропущенных отчетов
+- **Ежедневно в 12:00** - Напоминания о продлении подписки
 
-### Пользователи
-- `GET /api/users/{user_id}` - Получение информации о пользователе
-- `GET /api/users/` - Список всех пользователей
+## 🚀 Развертывание
 
-## Тестирование
-
+### Docker (рекомендуется)
 ```bash
-# Запуск всех тестов
-pytest
+# Сборка образа
+docker build -t osnovaputi-bot .
 
-# Запуск с покрытием
-pytest --cov=app
-
-# Запуск конкретного теста
-pytest tests/test_payment_service.py
+# Запуск с docker-compose
+docker-compose up -d
 ```
 
-## Разработка
-
-### Форматирование кода
+### Systemd Service
 ```bash
-# Форматирование с black
-black app/
+# Копируем service файл
+sudo cp osnovaputi-bot.service /etc/systemd/system/
 
-# Сортировка импортов
-isort app/
-
-# Проверка стиля
-flake8 app/
+# Включаем автозапуск
+sudo systemctl enable osnovaputi-bot
+sudo systemctl start osnovaputi-bot
 ```
 
-## Безопасность
+## 🔧 Администрирование
 
-- Все платежи проверяются через FreeKassa API
-- Используется JWT для авторизации
-- Пароли хешируются с использованием bcrypt
-- Все операции логируются
+### Команды администратора
+- `/admin` - Админская панель
+- Просмотр статистики активности
+- Управление пользователями
 
-## Масштабирование
+### Логи
+Логи сохраняются в `logs/bot.log` с ротацией каждый день.
 
-Архитектура позволяет легко масштабировать бота:
-- Горизонтальное масштабирование через Redis
-- Кэширование с помощью Redis
-- Микросервисная архитектура
-- Балансировка нагрузки
+## 📝 API и веб-хуки
 
-## Лицензия
+Бот подготовлен для поддержки веб-хуков от платежных систем:
+- FreeKassa (временно отключен)
+- ЮKassa (планируется)
+- CloudPayments (планируется)
 
-MIT License
+## 🤝 Поддержка
+
+Для вопросов и предложений обращайтесь к разработчику.
+
+## 📄 Лицензия
+
+Проект разработан для клуба «ОСНОВА ПУТИ».

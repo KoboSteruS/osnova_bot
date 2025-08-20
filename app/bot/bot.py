@@ -6,17 +6,20 @@
 
 import asyncio
 from telegram import Bot
-from telegram.ext import Application, CommandHandler, CallbackQueryHandler
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, filters
 from loguru import logger
 
 from app.core.config import settings
 from app.core.database import init_database, close_database
+from app.services.scheduler_service import SchedulerService
 from app.bot.handlers import (
     start_handler,
     payment_handler,
     payment_callback_handler,
     admin_handler
 )
+from app.bot.handlers.club_handler import text_message_handler
+from app.bot.handlers.menu_handler import handle_callback_query, handle_reply_keyboard
 
 
 class TelegramBot:
@@ -26,6 +29,7 @@ class TelegramBot:
         """Инициализация бота."""
         self.bot = Bot(token=settings.telegram_bot_token)
         self.application = Application.builder().token(settings.telegram_bot_token).build()
+        self.scheduler = SchedulerService(self.bot)
         self._setup_handlers()
     
     def _setup_handlers(self) -> None:
@@ -35,8 +39,17 @@ class TelegramBot:
         self.application.add_handler(CommandHandler("payment", payment_handler))
         self.application.add_handler(CommandHandler("admin", admin_handler))
         
-        # Callback'и
-        self.application.add_handler(CallbackQueryHandler(payment_callback_handler))
+        # Callback'и для новой функциональности клуба
+        self.application.add_handler(CallbackQueryHandler(handle_callback_query))
+        
+        # Обработчик reply keyboard
+        self.application.add_handler(MessageHandler(
+            filters.TEXT & ~filters.COMMAND & filters.Regex(r"^(📝 Главное меню|✅ Проверить подписку|💳 Выбрать тариф|📘 О клубе|📊 Мой прогресс|🎯 Моя цель)$"), 
+            handle_reply_keyboard
+        ))
+        
+        # Обработчик текстовых сообщений (отчеты, цели)
+        self.application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_message_handler))
         
         logger.info("Обработчики команд настроены")
     
@@ -46,6 +59,10 @@ class TelegramBot:
             # Инициализируем базу данных
             await init_database()
             logger.info("База данных инициализирована")
+            
+            # Запускаем планировщик
+            self.scheduler.start()
+            logger.info("Планировщик задач запущен")
             
             # Запускаем бота
             logger.info("Запуск Telegram бота...")
@@ -71,6 +88,9 @@ class TelegramBot:
         """Остановка бота."""
         try:
             logger.info("Остановка Telegram бота...")
+            
+            # Останавливаем планировщик
+            self.scheduler.stop()
             
             # Останавливаем бота
             await self.application.updater.stop()
